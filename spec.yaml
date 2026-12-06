@@ -1,0 +1,39 @@
+# VibeGuard 声明式门控规范 (Spec-Driven Guardrail Configuration)
+project_name: "vibeguard-demo"
+
+# 允许 AI 修改的目录/文件白名单（支持 glob 语法）
+allowed_paths:
+  - "vibeguard/**"
+  - "src/**"
+  - "tests/**"
+  - "examples/demo_app/service.py"
+  - "examples/demo_app/test_service.py"
+
+# 严格禁止触碰的高危路径黑名单（优先级高于白名单）
+forbidden_paths:
+  - ".github/**"
+  - "infra/**"
+  - "spec.yaml"
+  - "pyproject.toml"
+  - "mcp.json"
+
+# 受 AST 公共接口契约保护的核心 Python 文件：
+# 允许在符合白名单前提下优化内部实现，但严禁删改公开函数/类方法签名及返回类型注解
+protected_files:
+  - "examples/demo_app/core_api.py"
+
+# 隔离执行的验证命令列表（按顺序执行，任一失败即触发上下文折叠）
+verify_commands:
+  - "pytest -q"
+
+# 连续同源错误（相同 Error Hash）最大重试次数，达到即触发熔断 (ESCALATED)
+max_retries: 3
+
+# 单任务总验证尝试次数硬上限
+max_total_attempts: 6
+
+# 报错上下文折叠时，故障行前后保留的源码行数
+context_window_lines: 5
+
+# 单条验证命令超时时间（秒）
+command_timeout_seconds: 120

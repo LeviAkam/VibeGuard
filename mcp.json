@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "vibeguard": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "/ABS/PATH/TO/vibeguard",
+        "vibeguard-mcp"
+      ],
+      "env": {
+        "VIBEGUARD_REPO_ROOT": "/ABS/PATH/TO/YOUR_PROJECT"
+      }
+    }
+  }
+}
